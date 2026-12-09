@@ -1,0 +1,718 @@
+{
+ "atlas": {
+  "size": 4096,
+  "files": {
+   "hi": "/atlas/atlas-4096.webp",
+   "lo": "/atlas/atlas-2048.webp"
+  }
+ },
+ "brands": {
+  "patro-pack": [
+   {
+    "base": "/img/brands/patro-pack/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Two plain kraft boxes on a warm beige background",
+    "globe": "wide",
+    "rect": [
+     0,
+     0,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1595246007497-15e0ed4b8d96"
+   },
+   {
+    "base": "/img/brands/patro-pack/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1453,
+    "alt": "Kraft take-away box, cups and wooden cutlery",
+    "globe": "wide",
+    "rect": [
+     772,
+     0,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1648587456176-4969b0124b12"
+   },
+   {
+    "base": "/img/brands/patro-pack/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Kraft stand-up pouch with a zip seal",
+    "globe": "tall",
+    "rect": [
+     3088,
+     1096,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1695245503558-5cdb37f49092"
+   },
+   {
+    "base": "/img/brands/patro-pack/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Kraft take-away carton with a wire handle",
+    "globe": "tall",
+    "rect": [
+     0,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1575833947349-69324d765146"
+   },
+   {
+    "base": "/img/brands/patro-pack/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Open corrugated shipping carton",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1782405183431-893f08e24b1a"
+   },
+   {
+    "base": "/img/brands/patro-pack/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Kraft paper carrier bag on marble",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1633414654227-2b5ea828b3ef"
+   }
+  ],
+  "patro-build": [
+   {
+    "base": "/img/brands/patro-build/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Tower crane against a pale sky",
+    "globe": "wide",
+    "rect": [
+     1544,
+     0,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1608783424912-392157b94f59"
+   },
+   {
+    "base": "/img/brands/patro-build/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Stacked clay bricks",
+    "globe": "wide",
+    "rect": [
+     2316,
+     0,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1629608564457-5d74829a9e14"
+   },
+   {
+    "base": "/img/brands/patro-build/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Crane lifting a precast concrete panel",
+    "globe": "tall",
+    "rect": [
+     572,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1517011453931-c30f571a4fab"
+   },
+   {
+    "base": "/img/brands/patro-build/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Concrete building against a blue sky",
+    "globe": "tall",
+    "rect": [
+     1144,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1549791084-5f78368b208b"
+   },
+   {
+    "base": "/img/brands/patro-build/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Structural steel beams",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1759874036296-408f47302a69"
+   },
+   {
+    "base": "/img/brands/patro-build/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Board-formed concrete ceiling with deep coffers",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1780362508232-606e0b8fffa4"
+   }
+  ],
+  "patro-forms": [
+   {
+    "base": "/img/brands/patro-forms/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Row of white shirts hanging by a window",
+    "globe": "wide",
+    "rect": [
+     3088,
+     0,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1542058186993-286fdce0b580"
+   },
+   {
+    "base": "/img/brands/patro-forms/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1350,
+    "alt": "White garments on a rail",
+    "globe": "wide",
+    "rect": [
+     0,
+     548,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1693901257178-b5fcb8f036a8"
+   },
+   {
+    "base": "/img/brands/patro-forms/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Hard hats and high-visibility vests on hooks",
+    "globe": "tall",
+    "rect": [
+     1716,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1662309376159-b95fb193d96b"
+   },
+   {
+    "base": "/img/brands/patro-forms/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2048,
+    "h": 3091,
+    "alt": "Suiting fabric swatches",
+    "globe": "tall",
+    "rect": [
+     2288,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1633655442330-0b44ca0cce9b"
+   },
+   {
+    "base": "/img/brands/patro-forms/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Chef in a white uniform and toque",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1759521296047-89338c8e083d"
+   },
+   {
+    "base": "/img/brands/patro-forms/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Sewing machine needle and presser foot",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1502217625004-89c03571bcca"
+   }
+  ],
+  "stockeom": [
+   {
+    "base": "/img/brands/stockeom/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Two open spiral-bound notebooks",
+    "globe": "wide",
+    "rect": [
+     772,
+     548,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1554757387-fa0367573d09"
+   },
+   {
+    "base": "/img/brands/stockeom/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1685,
+    "alt": "Edge of a stack of copier paper",
+    "globe": "wide",
+    "rect": [
+     1544,
+     548,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1516409590654-e8d51fc2d25c"
+   },
+   {
+    "base": "/img/brands/stockeom/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Sharpened black pencil on black and white",
+    "globe": "tall",
+    "rect": [
+     2860,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1596983487641-a97ae9d69bc7"
+   },
+   {
+    "base": "/img/brands/stockeom/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Notebooks and a pen on a desk in window light",
+    "globe": "tall",
+    "rect": [
+     3432,
+     1864,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1642543492366-a92039433543"
+   },
+   {
+    "base": "/img/brands/stockeom/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3448,
+    "alt": "Loose sheets of paper",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1470790376778-a9fbc86d70e2"
+   },
+   {
+    "base": "/img/brands/stockeom/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1602,
+    "alt": "Pencils, clips and paper samples on white",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1513077202514-c511b41bd4c7"
+   }
+  ],
+  "inoorah": [
+   {
+    "base": "/img/brands/inoorah/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 3326,
+    "alt": "Two women in tailored abayas beneath an arch",
+    "globe": "tall",
+    "rect": [
+     0,
+     2632,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1762605135376-ae5af70a5628"
+   },
+   {
+    "base": "/img/brands/inoorah/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3595,
+    "alt": "Folds of black satin",
+    "globe": "wide",
+    "rect": [
+     2316,
+     548,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1686175600613-2093947b8639"
+   },
+   {
+    "base": "/img/brands/inoorah/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Pearl and bead embellishment on a black abaya",
+    "globe": "tall",
+    "rect": [
+     572,
+     2632,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1772474578035-bebcd90b355d"
+   },
+   {
+    "base": "/img/brands/inoorah/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Silhouette in a veil at sunset",
+    "globe": "wide",
+    "rect": [
+     3088,
+     548,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1682195721373-93bf6c181938"
+   },
+   {
+    "base": "/img/brands/inoorah/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3511,
+    "alt": "Camel abaya on a sunlit staircase",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1762605135012-56a59a059e60"
+   },
+   {
+    "base": "/img/brands/inoorah/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3402,
+    "alt": "Navy abaya over a beige dress in a courtyard",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1762605135326-5c4bcc5ef006"
+   }
+  ],
+  "propannet": [
+   {
+    "base": "/img/brands/propannet/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 1599,
+    "alt": "Container ship crossing open water, seen from above",
+    "globe": "wide",
+    "rect": [
+     0,
+     1096,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1713078044558-cdb22828cf07"
+   },
+   {
+    "base": "/img/brands/propannet/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1017,
+    "alt": "Cartons and packing supplies in a clean warehouse",
+    "globe": "wide",
+    "rect": [
+     772,
+     1096,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1769355104335-acef3aa4c9b6"
+   },
+   {
+    "base": "/img/brands/propannet/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1599,
+    "alt": "Rows of trailers at a logistics depot, seen from above",
+    "globe": "tall",
+    "rect": [
+     1144,
+     2632,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1565793298595-6a879b1d9492"
+   },
+   {
+    "base": "/img/brands/propannet/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3200,
+    "alt": "Long aisle of high-bay warehouse racking",
+    "globe": "tall",
+    "rect": [
+     1716,
+     2632,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1782948603191-065fb15e2e8e"
+   },
+   {
+    "base": "/img/brands/propannet/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3200,
+    "alt": "Stacks of wooden pallets",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1778830355021-7ce744ea3755"
+   },
+   {
+    "base": "/img/brands/propannet/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Bagged goods stacked in a warehouse",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1710141530542-f792450e736e"
+   }
+  ],
+  "kashmirah": [
+   {
+    "base": "/img/brands/kashmirah/01",
+    "widths": [
+     800,
+     1600,
+     2200
+    ],
+    "w": 2400,
+    "h": 3868,
+    "alt": "Embroidered cream kaftan in a covered souk",
+    "globe": "tall",
+    "rect": [
+     2288,
+     2632,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1629200468327-78bdb7e47c85"
+   },
+   {
+    "base": "/img/brands/kashmirah/02",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1601,
+    "alt": "Hand embroidery on natural linen",
+    "globe": "wide",
+    "rect": [
+     1544,
+     1096,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1680034976848-d9fe95466aba"
+   },
+   {
+    "base": "/img/brands/kashmirah/03",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Arched terracotta colonnade",
+    "globe": "tall",
+    "rect": [
+     2860,
+     2632,
+     560,
+     756
+    ],
+    "credit": "https://unsplash.com/photos/1549140600-78c9b8275e9d"
+   },
+   {
+    "base": "/img/brands/kashmirah/04",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 1600,
+    "alt": "Soft folds of natural linen",
+    "globe": "wide",
+    "rect": [
+     2316,
+     1096,
+     760,
+     536
+    ],
+    "credit": "https://unsplash.com/photos/1757382603782-839864de55d7"
+   },
+   {
+    "base": "/img/brands/kashmirah/05",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3610,
+    "alt": "Traditional white jelabiya in a doorway",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1780601247035-e34a7b06d35b"
+   },
+   {
+    "base": "/img/brands/kashmirah/06",
+    "widths": [
+     800,
+     1600
+    ],
+    "w": 2400,
+    "h": 3600,
+    "alt": "Kaftan with an embroidered neckline",
+    "globe": null,
+    "rect": null,
+    "credit": "https://unsplash.com/photos/1767469697171-9fca107a9458"
+   }
+  ]
+ }
+}
