@@ -59,10 +59,17 @@ Copy `.env.example` to `.env.local`.
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production URL — enables canonical URLs, sitemap and Open Graph images |
 | `NEXT_PUBLIC_GROUP_EMAIL` | Group email shown in contact details |
-| `RESEND_API_KEY`, `ENQUIRY_FROM` | Sends enquiries by email (Resend). Until set, the form shows phone/WhatsApp instead |
-| `ENQUIRY_TO_GROUP`, `ENQUIRY_TO_PARTNERSHIP` | Group-level enquiry recipients |
-| `ENQUIRY_TO_<SLUG>` | Per-brand recipient, e.g. `ENQUIRY_TO_PATRO_BUILD` (falls back to the brand's `enquiryEmail`) |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Optional — overrides the Web3Forms access key set in `content/site.ts` |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (loads only when set) |
+
+## Enquiries
+
+Every enquiry form (contact page, homepage, each brand page) sends straight from the browser to [Web3Forms](https://web3forms.com), which emails it to the inbox the access key was created for. No server or mail setup is needed.
+
+- The access key lives in `content/site.ts` (`forms.key`). Web3Forms keys are public by design: a key can only send to its own inbox.
+- Each email's subject names the business it is for, e.g. `[Patro Pack] Website enquiry from …`, and the body includes the full "Enquiry for" choice, the page it was sent from and the visitor's details. Replying answers the visitor directly.
+- **A separate inbox per brand:** create a Web3Forms key for that brand's email address and add it to `forms.brandKeys` in `content/site.ts`, e.g. `"patro-pack": "…"`. Brands without their own key use the main one.
+- Spam: a hidden `botcheck` field, checked in the browser and by Web3Forms. If sending fails, the form shows WhatsApp, phone and any known email instead.
 
 ## Needs approval before launch
 
@@ -71,7 +78,7 @@ From the brief's pre-launch list, plus what I had to assume:
 1. **Logos** — the group mark and all seven brand wordmarks are typographic placeholders (`components/Logo.tsx`, `components/Wordmark.tsx`). Brand palettes in `content/brands.ts` are proposals; Patro Pack, Patro Build and Patro Forms follow their existing sites.
 2. **Spelling** — PatroPack / PatroBuild / PatroForms are set as one-word logotypes, matching the existing sites; the brief writes them as two words.
 3. **Contact details** — phone `+971 58 595 6727` and *Sharjah, UAE* are taken from the Patro Pack / Patro Build sites. No group email exists yet.
-4. **Enquiry recipients** — only Patro Pack (`info@patropack.com`) and Patro Forms (`info@patroforms.com`) have known addresses.
+4. **Enquiry recipients** — all enquiries currently go to the single inbox behind the Web3Forms key, labelled by business. Add per-brand keys (see *Enquiries*) if brands should receive their own.
 5. **Brand websites** — none are linked yet (`website: null`). Propannet's B2B platform can be linked when live.
 6. **Copy written for the site** — vision, mission, values, taglines and the three news items are drafts based on the brief.
 7. **Markets** — the outlook section only claims the UAE base. Add verified markets in `content/site.ts`.

@@ -25,6 +25,18 @@ export const site = {
   },
 };
 
+/**
+ * Enquiry delivery through Web3Forms (https://web3forms.com). An access key is public by
+ * design: it can only send to the inbox it was created for, so it is safe in browser code.
+ * Every enquiry is labelled with the business it is for. To give a brand its own inbox,
+ * create a key for that inbox and add it to `brandKeys` (e.g. "patro-pack": "…").
+ */
+export const forms = {
+  endpoint: "https://api.web3forms.com/submit",
+  key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "57293323-fa95-42c1-9c65-7ae302de5d73",
+  brandKeys: {} as Record<string, string>,
+};
+
 export const nav = [
   { href: "/#group", label: "The Group" },
   { href: "/#brands", label: "Brands" },

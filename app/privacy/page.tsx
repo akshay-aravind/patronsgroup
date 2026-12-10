@@ -29,7 +29,8 @@ export default function PrivacyPage() {
         <h2>How we use it</h2>
         <p>
           We use these details only to respond to your enquiry and to continue the conversation you started. Your enquiry is passed to
-          the group business you selected. We do not sell your information.
+          the group business you selected. Enquiries are delivered to us by email through Web3Forms, a form delivery service. We do
+          not sell your information.
         </p>
         <h2>Analytics</h2>
         <p>

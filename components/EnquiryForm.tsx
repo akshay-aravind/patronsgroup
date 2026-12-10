@@ -3,9 +3,9 @@
 import { Suspense, useEffect, useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { brands } from "@/content/brands";
-import { site } from "@/content/site";
+import { forms, site } from "@/content/site";
 
-type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; to: string } | { kind: "fallback"; to: string; email: string | null } | { kind: "error"; message: string };
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; to: string } | { kind: "failed"; to: string; message: string; email: string | null };
 
 export const ROUTES = [
   { value: "group", label: "Patrons Group International — general" },
@@ -41,33 +41,55 @@ function Form({ initialRoute = "group", compact = false, brandParam = null, type
 
   const brand = brands.find((b) => b.slug === route);
   const routeLabel = brand ? `the ${brand.name} team` : route === "partnership" ? "our partnerships team" : "the group office";
+  // the business named in the email's subject line, so the inbox can be sorted at a glance
+  const subjectLabel = brand?.name ?? (route === "partnership" ? "Partnership" : "Patrons Group");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const input = new FormData(form);
+    const get = (k: string) => String(input.get(k) ?? "").trim();
+    // a bot filled the hidden field: act as if it worked and send nothing
+    if (input.get("botcheck")) {
+      setStatus({ kind: "sent", to: routeLabel });
+      return;
+    }
+    const name = get("name");
+    const company = get("company");
+    const body = new FormData();
+    body.append("access_key", forms.brandKeys[route] ?? forms.key);
+    body.append("subject", `[${subjectLabel}] Website enquiry from ${name}${company ? ` — ${company}` : ""}`);
+    body.append("from_name", `${site.shortName} website`);
+    body.append("Enquiry for", ROUTES.find((r) => r.value === route)?.label ?? subjectLabel);
+    body.append("name", name);
+    body.append("email", get("email"));
+    body.append("company", company || "—");
+    body.append("phone", get("phone") || "—");
+    body.append("message", get("message"));
+    body.append("Page", window.location.href);
+    body.append("Consent", "Agreed to be contacted (privacy notice)");
+
     setStatus({ kind: "sending" });
+    const failed = (message: string) => setStatus({ kind: "failed", to: routeLabel, message, email: brand?.enquiryEmail ?? site.contact.email });
     try {
-      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok) {
+      const res = await fetch(forms.endpoint, { method: "POST", headers: { Accept: "application/json" }, body });
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (res.ok && json.success) {
         setStatus({ kind: "sent", to: routeLabel });
         form.reset();
         setRoute(route);
-      } else if (res.status === 503) {
-        setStatus({ kind: "fallback", to: routeLabel, email: json.email ?? null });
       } else {
-        setStatus({ kind: "error", message: json.error || "Something went wrong. Please try again." });
+        failed("We couldn't send your enquiry just now.");
       }
     } catch {
-      setStatus({ kind: "error", message: "We couldn't reach the server. Please check your connection and try again." });
+      failed("We couldn't reach our mail service — please check your connection.");
     }
   }
 
   if (status.kind === "sent") {
     return (
       <div className="form-done" role="status">
-        <p className="form-done__title">Thank you — your enquiry is on its way to {status.to}.</p>
+        <p className="form-done__title">Thank you — your enquiry for {status.to} has been sent.</p>
         <p>We reply to every enquiry, usually within one working day.</p>
         <button type="button" className="btn btn--ghost" onClick={() => setStatus({ kind: "idle" })}>
           Send another enquiry
@@ -90,7 +112,7 @@ function Form({ initialRoute = "group", compact = false, brandParam = null, type
           </select>
         </div>
         <p className="field__hint">
-          Your message goes straight to <strong>{routeLabel}</strong>.
+          Your enquiry is marked for <strong>{routeLabel}</strong>.
         </p>
       </div>
       <div className="field">
@@ -113,9 +135,10 @@ function Form({ initialRoute = "group", compact = false, brandParam = null, type
         <label htmlFor={`${id}-message`}>How can we help?</label>
         <textarea id={`${id}-message`} name="message" required rows={compact ? 4 : 5} maxLength={4000} />
       </div>
+      {/* spam trap: hidden from people, ticked by bots (Web3Forms also rejects it server-side) */}
       <div className="hp" aria-hidden>
-        <label htmlFor={`${id}-website`}>Website</label>
-        <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${id}-botcheck`}>Leave this unticked</label>
+        <input id={`${id}-botcheck`} type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="field field--full field--consent">
         <label className="check">
@@ -130,14 +153,9 @@ function Form({ initialRoute = "group", compact = false, brandParam = null, type
         <button type="submit" className="btn btn--solid" disabled={status.kind === "sending"}>
           {status.kind === "sending" ? "Sending…" : "Send enquiry"} <span aria-hidden>→</span>
         </button>
-        {status.kind === "error" && (
-          <p className="form-msg form-msg--error" role="alert">
-            {status.message}
-          </p>
-        )}
-        {status.kind === "fallback" && (
-          <div className="form-msg" role="alert">
-            Online enquiries aren&apos;t switched on yet. Please reach {status.to} directly:{" "}
+        {status.kind === "failed" && (
+          <div className="form-msg form-msg--error" role="alert">
+            {status.message} Please try again, or reach {status.to} directly:{" "}
             <a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>
