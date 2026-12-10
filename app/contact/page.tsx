@@ -5,12 +5,13 @@ import { SectionHead } from "@/components/SectionHead";
 import { Reveals } from "@/components/Reveals";
 import { brands } from "@/content/brands";
 import { site } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/contact",
   title: "Contact",
-  description: `Contact ${site.name} or reach any of its seven brands directly.`,
-  alternates: { canonical: "/contact" },
-};
+  description: `Contact ${site.name} in ${site.contact.city}, ${site.contact.country}, or send an enquiry straight to any of its seven brands. Call ${site.contact.phone} or WhatsApp us.`,
+});
 
 export default function ContactPage() {
   return (
@@ -18,7 +19,7 @@ export default function ContactPage() {
       <Reveals />
       <div className="wrap contact__grid">
         <div>
-          <SectionHead n="—" label="Contact" title={<>Connect with the right business.</>}>
+          <SectionHead as="h1" n="—" label="Contact" title={<>Connect with the right business.</>}>
             <p>Choose who you&apos;d like to reach and your message goes straight to that team.</p>
           </SectionHead>
           <dl className="contact__details" data-reveal>

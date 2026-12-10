@@ -12,7 +12,11 @@ export const site = {
   tagline: "One Group. Diverse Businesses. Boundless Possibilities.",
   description:
     "Patrons Group International is the parent company of seven specialised brands across packaging, construction products, uniforms, stationery, fashion and B2B commerce.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "",
+  // Production address (www is the primary host; the bare domain redirects to it on Vercel).
+  // Canonical URLs, the sitemap and structured data all use it. NEXT_PUBLIC_SITE_URL overrides it.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.patronsgroupinternational.com").replace(/\/$/, ""),
+  // Google Search Console "HTML tag" verification code (only needed if you verify by meta tag instead of DNS).
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   contact: {
     // Shared by the group's existing brand sites (Patro Pack, Patro Build) — confirm for the group.
     phone: "+971 58 595 6727",

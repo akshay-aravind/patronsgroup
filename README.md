@@ -57,10 +57,20 @@ Copy `.env.example` to `.env.local`.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Production URL — enables canonical URLs, sitemap and Open Graph images |
+| `NEXT_PUBLIC_SITE_URL` | Optional — overrides the production URL (default `https://www.patronsgroupinternational.com`) used for canonical URLs, the sitemap, structured data and share images |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional — Google Search Console "HTML tag" verification code (not needed if you verify by DNS) |
 | `NEXT_PUBLIC_GROUP_EMAIL` | Overrides the group email shown in contact details (default `info@patronsgroupinternational.com`) |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Optional — overrides the Web3Forms access key set in `content/site.ts` |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (loads only when set) |
+
+## SEO
+
+- Primary address **https://www.patronsgroupinternational.com**. On Vercel, add `www.patronsgroupinternational.com` as the primary domain and set `patronsgroupinternational.com` to **redirect (308)** to it.
+- `/robots.txt` allows all crawling and points to the sitemap; on Vercel **preview** deployments it blocks everything.
+- `/sitemap.xml` lists the home page, brand directory, all seven brand pages (with their photos for Google Images), contact and privacy.
+- Every page has a title, a description, a canonical URL, Open Graph and Twitter tags. Brand pages share their hero photo; the others use `app/opengraph-image.tsx`.
+- JSON-LD (`lib/seo.ts`): the group Organization (logo, contact point, all seven brands as sub-organisations) and WebSite on every page; on each brand page, the brand Organization (parent: the group), WebPage and BreadcrumbList. Patro Build's id matches the one on www.patrobuild.com, so Google sees one company across both sites.
+- Icons: `favicon.svg`, `public/icons/` (48, 192, 512, maskable), `apple-touch-icon.png`, `/manifest.webmanifest`.
 
 ## Enquiries
 

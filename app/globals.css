@@ -372,6 +372,7 @@ ol, ul { padding: 0; list-style: none; }
 
 /* wordmarks (placeholders until approved logos) */
 .wordmark { display: inline-block; white-space: nowrap; }
+.wordmark__gap { font-size: 0; letter-spacing: 0; }
 .wordmark--grotesk { font-family: var(--font-grotesk); font-weight: 700; letter-spacing: -0.05em; }
 .wordmark--grotesk em { font-style: normal; font-weight: 500; opacity: 0.78; }
 .wordmark--grotesk-caps { font-family: var(--font-grotesk); font-weight: 700; letter-spacing: -0.035em; text-transform: uppercase; font-size: 0.86em; }

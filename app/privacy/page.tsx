@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/privacy",
   title: "Privacy notice",
-  description: `How ${site.name} handles the information you share through this website.`,
-  alternates: { canonical: "/privacy" },
-};
+  description: `How ${site.name} and its brands handle the information you share through this website, including enquiries and analytics.`,
+});
 
 export default function PrivacyPage() {
   return (

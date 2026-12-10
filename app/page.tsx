@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { abs, ldJson, pageMeta } from "@/lib/seo";
 import { Universe } from "@/components/universe/Universe";
 import { BrandIndex } from "@/components/home/BrandIndex";
 import { WorldMap } from "@/components/home/WorldMap";
@@ -11,23 +13,26 @@ import { areas, capabilities, news, outlook, partnerTypes, principles, site, ste
 
 const fmtDate = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: `${site.name} — ${site.tagline}`,
+  description: `${site.description} Based in ${site.contact.city}, ${site.contact.country}.`,
+  absoluteTitle: true,
+});
+
 export default function Home() {
+  // The group's Organization and WebSite JSON-LD is emitted by the root layout; here, the brand list.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    slogan: site.tagline,
-    description: site.description,
-    telephone: site.contact.phone,
-    email: site.contact.email,
-    address: { "@type": "PostalAddress", addressLocality: site.contact.city, addressCountry: "AE" },
-    subOrganization: brands.map((b) => ({ "@type": "Organization", name: b.name, description: b.summary })),
+    "@type": "ItemList",
+    name: `${site.name} brands`,
+    itemListElement: brands.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, url: abs(`/brands/${b.slug}`) })),
   };
 
   return (
     <>
       <Reveals />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
       <Universe />
 
       {/* 02 — About the group */}

@@ -7,6 +7,7 @@ import { capabilities, site } from "@/content/site";
 import { Wordmark } from "@/components/Wordmark";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveals } from "@/components/Reveals";
+import { brandGraph, ldJson, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return brands.map((b) => ({ slug: b.slug }));
@@ -16,13 +17,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const b = brandBySlug(slug);
   if (!b) return {};
-  const title = `${b.name} — ${b.sector}`;
-  return {
-    title,
+  const hero = b.images[0];
+  const w = hero.widths.includes(1600) ? 1600 : hero.widths[hero.widths.length - 1];
+  return pageMeta({
+    path: `/brands/${b.slug}`,
+    title: `${b.name} — ${b.sector}`,
     description: `${b.summary} A ${site.name} brand.`,
-    alternates: { canonical: `/brands/${b.slug}` },
-    openGraph: { title: `${title} | ${site.name}`, description: b.summary, images: [{ url: imageSrc(b.images[0], 1600), alt: b.images[0].alt }] },
-  };
+    image: { url: imageSrc(hero, 1600), alt: hero.alt, width: w, height: Math.round((w * hero.h) / hero.w) },
+  });
 }
 
 export default async function BrandPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,6 +39,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
 
   return (
     <article className={`brand-page brand-page--${b.palette.theme}`} style={style}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(brandGraph(b)) }} />
       <Reveals />
       <style>{`:root{--hdr-light:${b.palette.world};--hdr-dark:${b.palette.world}}`}</style>
       <header className="bp-hero" data-header-theme={b.palette.theme}>

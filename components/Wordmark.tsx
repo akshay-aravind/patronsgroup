@@ -11,6 +11,8 @@ export function Wordmark({ brand, className = "", as: Tag = "span" }: { brand: P
       {brand.wordmark === "grotesk" || brand.wordmark === "display-serif" ? (
         <span aria-hidden>
           {parts[0]}
+          {/* Invisible space: the mark reads "PatroPack", but its text (for search engines and copy-paste) stays "Patro Pack". */}
+          {parts[1] && <span className="wordmark__gap"> </span>}
           {parts[1] && <em>{parts[1]}</em>}
         </span>
       ) : (

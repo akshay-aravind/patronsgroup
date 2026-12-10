@@ -88,8 +88,8 @@ export const brands: Brand[] = [
     outlook: "Dedicated product and service pages with a project enquiry workflow.",
     palette: { accent: "#E0612C", world: "#ECE9E3", ink: "#171918", theme: "light" },
     wordmark: "grotesk-caps",
-    website: null,
-    enquiryEmail: null,
+    website: "https://www.patrobuild.com",
+    enquiryEmail: "info@patrobuild.com",
     images: img["patro-build"],
   },
   {
