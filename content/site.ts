@@ -20,8 +20,8 @@ export const site = {
     whatsapp: "https://wa.me/971585956727",
     city: "Sharjah",
     country: "United Arab Emirates",
-    // Not yet confirmed — set GROUP_EMAIL / NEXT_PUBLIC_GROUP_EMAIL when the mailbox exists.
-    email: process.env.NEXT_PUBLIC_GROUP_EMAIL || null,
+    // Group mailbox; NEXT_PUBLIC_GROUP_EMAIL overrides it.
+    email: process.env.NEXT_PUBLIC_GROUP_EMAIL || "info@patronsgroupinternational.com",
   },
 };
 

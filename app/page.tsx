@@ -19,6 +19,7 @@ export default function Home() {
     slogan: site.tagline,
     description: site.description,
     telephone: site.contact.phone,
+    email: site.contact.email,
     address: { "@type": "PostalAddress", addressLocality: site.contact.city, addressCountry: "AE" },
     subOrganization: brands.map((b) => ({ "@type": "Organization", name: b.name, description: b.summary })),
   };

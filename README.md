@@ -58,7 +58,7 @@ Copy `.env.example` to `.env.local`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production URL — enables canonical URLs, sitemap and Open Graph images |
-| `NEXT_PUBLIC_GROUP_EMAIL` | Group email shown in contact details |
+| `NEXT_PUBLIC_GROUP_EMAIL` | Overrides the group email shown in contact details (default `info@patronsgroupinternational.com`) |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Optional — overrides the Web3Forms access key set in `content/site.ts` |
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID (loads only when set) |
 
@@ -77,7 +77,7 @@ From the brief's pre-launch list, plus what I had to assume:
 
 1. **Logos** — the group mark and all seven brand wordmarks are typographic placeholders (`components/Logo.tsx`, `components/Wordmark.tsx`). Brand palettes in `content/brands.ts` are proposals; Patro Pack, Patro Build and Patro Forms follow their existing sites.
 2. **Spelling** — PatroPack / PatroBuild / PatroForms are set as one-word logotypes, matching the existing sites; the brief writes them as two words.
-3. **Contact details** — phone `+971 58 595 6727` and *Sharjah, UAE* are taken from the Patro Pack / Patro Build sites. No group email exists yet.
+3. **Contact details** — phone `+971 58 595 6727` and *Sharjah, UAE* are taken from the Patro Pack / Patro Build sites. Group email is `info@patronsgroupinternational.com`.
 4. **Enquiry recipients** — all enquiries currently go to the single inbox behind the Web3Forms key, labelled by business. Add per-brand keys (see *Enquiries*) if brands should receive their own.
 5. **Brand websites** — none are linked yet (`website: null`). Propannet's B2B platform can be linked when live.
 6. **Copy written for the site** — vision, mission, values, taglines and the three news items are drafts based on the brief.
