@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#14283D"/>
-  <circle cx="16" cy="16" r="10" stroke="#F5F3EE" stroke-width="1.6"/>
-  <ellipse cx="16" cy="16" rx="4.5" ry="10" stroke="#F5F3EE" stroke-width="1.3"/>
-  <path d="M6 16h20" stroke="#F5F3EE" stroke-width="1.3"/>
-  <circle cx="23.4" cy="8.8" r="2.4" fill="#C6AE80"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="c" x1="48" y1="2" x2="12" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F3C68D"/>
+      <stop offset="0.5" stop-color="#E2AB71"/>
+      <stop offset="1" stop-color="#CF8B50"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#14283D"/>
+  <g transform="translate(9 9) scale(0.767)" fill="url(#c)">
+    <path d="M14.5 10 27.5 1 46.5 11V32L30.5 41V19Z"/>
+    <path d="M13.5 34 28.5 25V50L13.5 59Z"/>
+  </g>
 </svg>

@@ -1,3 +1,4 @@
+import { P_MARK_BOX, P_MARK_COPPER, P_MARK_PATHS } from "../pMark";
 // Typographic tiles for the globe: one banner per brand (its wordmark on its own colour)
 // and the group mark for the poles. Drawn at runtime with the site's own web fonts, so
 // they match the wordmarks used everywhere else on the page.
@@ -173,25 +174,16 @@ export async function drawBrandTiles(brands: TileBrand[], fonts: TileFonts, bann
     ctx.translate(x0, y0);
     ctx.fillStyle = "#14283D";
     ctx.fillRect(0, 0, S, S);
-    const c = S / 2;
-    const r = S * 0.25;
-    ctx.strokeStyle = "#F5F3EE";
-    ctx.lineWidth = S * 0.012;
-    ctx.beginPath();
-    ctx.arc(c, c, r, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.lineWidth = S * 0.01;
-    ctx.beginPath();
-    ctx.ellipse(c, c, r * 0.45, r, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(c - r, c);
-    ctx.lineTo(c + r, c);
-    ctx.stroke();
-    ctx.fillStyle = "#C6AE80";
-    ctx.beginPath();
-    ctx.arc(c + r * 0.72, c - r * 0.68, r * 0.18, 0, Math.PI * 2);
-    ctx.fill();
+    // the copper "P" shared with Patro Pack, at half the tile
+    const k = (S * 0.5) / P_MARK_BOX;
+    ctx.translate(S * 0.25, S * 0.25);
+    ctx.scale(k, k);
+    const g = ctx.createLinearGradient(48, 2, 12, 58);
+    g.addColorStop(0, P_MARK_COPPER.from);
+    g.addColorStop(0.5, P_MARK_COPPER.mid);
+    g.addColorStop(1, P_MARK_COPPER.to);
+    ctx.fillStyle = g;
+    P_MARK_PATHS.forEach((d) => ctx.fill(new Path2D(d)));
     ctx.restore();
   }
 

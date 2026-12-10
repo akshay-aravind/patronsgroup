@@ -1,11 +1,21 @@
-/** Group mark + wordmark. A placeholder until the approved mother-brand logo is supplied. */
+import { useId } from "react";
+import { P_MARK_BOX, P_MARK_COPPER, P_MARK_PATHS } from "./pMark";
+
+/** Group mark: the faceted copper "P" shared with Patro Pack. */
 export function LogoMark({ size = 30 }: { size?: number }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden className="logo-mark">
-      <circle cx="16" cy="16" r="14.25" stroke="currentColor" strokeWidth="1.5" />
-      <ellipse cx="16" cy="16" rx="6.4" ry="14.25" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M2.2 16h27.6" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="26.2" cy="6.4" r="2.6" fill="var(--gold, #C6AE80)" />
+    <svg width={size} height={size} viewBox={`0 0 ${P_MARK_BOX} ${P_MARK_BOX}`} fill="none" aria-hidden className="logo-mark">
+      <defs>
+        <linearGradient id={`pm-${id}`} x1="48" y1="2" x2="12" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={P_MARK_COPPER.from} />
+          <stop offset="0.5" stopColor={P_MARK_COPPER.mid} />
+          <stop offset="1" stopColor={P_MARK_COPPER.to} />
+        </linearGradient>
+      </defs>
+      {P_MARK_PATHS.map((d) => (
+        <path key={d} d={d} fill={`url(#pm-${id})`} />
+      ))}
     </svg>
   );
 }
