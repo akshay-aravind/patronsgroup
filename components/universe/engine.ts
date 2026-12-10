@@ -180,7 +180,10 @@ export class UniverseEngine {
   private mouse = new THREE.Vector2(0, 0);
   private mouseSmooth = new THREE.Vector2(0, 0);
   private pointerInside = false;
-  private drag: { x: number; y: number; startX: number; startY: number; moved: number; id: number } | null = null;
+  private drag: { x: number; y: number; startX: number; startY: number; moved: number; id: number; touch: boolean } | null = null;
+  // touch has no hover: the first tap highlights a brand, a second tap on it opens it
+  private touchPreview = -1;
+  private touchPreviewTimer = 0;
   private cardLayout = { x: 0, y: 0, maxW: 0.5, maxH: 0.64 };
   private visible = true;
 
@@ -548,6 +551,7 @@ export class UniverseEngine {
   }
 
   dispose() {
+    window.clearTimeout(this.touchPreviewTimer);
     this.disposed = true;
     this.stop();
     this.unbindEvents();
@@ -744,7 +748,7 @@ export class UniverseEngine {
   private onPointerMove = (e: PointerEvent) => {
     const rect = this.o.canvas.getBoundingClientRect();
     this.mouse.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -(((e.clientY - rect.top) / rect.height) * 2 - 1));
-    this.pointerInside = true;
+    if (e.pointerType === "mouse") this.pointerInside = true;
     if (this.drag && e.pointerId === this.drag.id) {
       const dx = e.clientX - this.drag.x;
       const dy = e.clientY - this.drag.y;
@@ -754,8 +758,9 @@ export class UniverseEngine {
       const k = 2.4 / Math.min(this.width, this.height);
       this.yaw += dx * k;
       this.yawVel = (dx * k) / 0.016;
-      this.pitchTarget = Math.max(-0.5, Math.min(0.35, this.pitchTarget - dy * k * 0.5));
-      if (this.drag.moved > 6) this.setHover(-1);
+      // on touch, vertical movement belongs to page scrolling, not to tilting the globe
+      if (!this.drag.touch) this.pitchTarget = Math.max(-0.5, Math.min(0.35, this.pitchTarget - dy * k * 0.5));
+      if (this.drag.moved > 6 && !this.drag.touch) this.setHover(-1);
       return;
     }
     if (e.pointerType === "mouse") this.setHover(this.pick(e.clientX, e.clientY));
@@ -763,7 +768,8 @@ export class UniverseEngine {
 
   private onPointerDown = (e: PointerEvent) => {
     if (this.explode > 0.05) return;
-    this.drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: 0, id: e.pointerId };
+    if (!e.isPrimary) return; // ignore a second finger (pinch)
+    this.drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: 0, id: e.pointerId, touch: e.pointerType !== "mouse" };
     this.yawTarget = null;
     if (e.pointerType === "mouse") this.o.canvas.setPointerCapture(e.pointerId);
     this.o.canvas.style.cursor = "grabbing";
@@ -774,14 +780,38 @@ export class UniverseEngine {
     if (!d || e.pointerId !== d.id) return;
     this.drag = null;
     this.yawVel = Math.max(-3, Math.min(3, this.yawVel));
-    if (d.moved < 8) {
+    // a cancelled pointer (the browser took over to scroll the page) is never a tap
+    const tap = e.type === "pointerup" && d.moved < (d.touch ? 12 : 8);
+    if (tap) {
       const i = this.pick(e.clientX, e.clientY);
-      if (i >= 0) this.o.onSelect?.(this.tiles[i].brand);
+      const brand = i >= 0 ? this.tiles[i].brand : -1;
+      if (!d.touch) {
+        if (i >= 0) this.o.onSelect?.(brand);
+      } else if (brand < 0) {
+        this.clearTouchPreview();
+      } else if (brand === this.touchPreview) {
+        this.clearTouchPreview();
+        this.o.onSelect?.(brand);
+      } else {
+        this.touchPreview = brand;
+        this.setHover(i);
+        window.clearTimeout(this.touchPreviewTimer);
+        this.touchPreviewTimer = window.setTimeout(() => this.clearTouchPreview(), 4500);
+      }
+    } else if (d.touch && d.moved > 30) {
+      this.clearTouchPreview();
     }
     this.o.canvas.style.cursor = this.hoverTile >= 0 ? "pointer" : "grab";
   };
 
-  private onPointerLeave = () => {
+  private clearTouchPreview() {
+    window.clearTimeout(this.touchPreviewTimer);
+    this.touchPreview = -1;
+    this.setHover(-1);
+  }
+
+  private onPointerLeave = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return; // touch "leaves" on every lift; keep the tap preview
     this.pointerInside = false;
     if (!this.drag) this.setHover(-1);
   };

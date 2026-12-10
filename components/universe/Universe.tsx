@@ -27,6 +27,15 @@ export function Universe() {
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [phase, setPhase] = useState<Phase>({ dive: false, brand: 0, outro: false });
   const [hover, setHover] = useState(-1);
+  // phones and tablets: no hover, so the copy and the brand chip work by taps
+  const [touch, setTouch] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none), (pointer: coarse)");
+    const sync = () => setTouch(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const [preview, setPreview] = useState(-1);
   const phaseRef = useRef(phase);
 
@@ -161,10 +170,22 @@ export function Universe() {
       const chip = chipRef.current;
       if (!chip) return;
       const r = stage.getBoundingClientRect();
-      chip.style.transform = `translate3d(${e.clientX - r.left + 18}px, ${e.clientY - r.top + 18}px, 0)`;
+      const w = chip.offsetWidth || 220;
+      const h = chip.offsetHeight || 60;
+      let x = e.clientX - r.left + 18;
+      let y = e.clientY - r.top + 18;
+      // a finger covers what is under it: show the chip above the tap, kept on screen
+      if (e.pointerType !== "mouse") y = e.clientY - r.top - h - 28;
+      x = Math.max(12, Math.min(x, r.width - w - 12));
+      y = Math.max(12, Math.min(y, r.height - h - 12));
+      chip.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
     stage.addEventListener("pointermove", move);
-    return () => stage.removeEventListener("pointermove", move);
+    stage.addEventListener("pointerdown", move);
+    return () => {
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerdown", move);
+    };
   }, []);
 
   const active = brands[phase.brand];
@@ -227,7 +248,7 @@ export function Universe() {
               <button type="button" className="btn btn--solid" onClick={() => goToBrand(0)}>
                 Explore the brands <span aria-hidden>↓</span>
               </button>
-              <span className="u-hint">Drag to turn · Click a card</span>
+              <span className="u-hint">{touch ? "Swipe to turn · Tap a card" : "Drag to turn · Click a card"}</span>
             </div>
           </div>
 
@@ -329,6 +350,7 @@ export function Universe() {
               <span className="u-chip__dot" style={{ background: hovered.palette.accent }} />
               <span className="u-chip__name">{hovered.name}</span>
               <span className="u-chip__sector">{hovered.sector}</span>
+              {touch && <span className="u-chip__cta">Tap again to open →</span>}
             </>
           )}
         </div>
